@@ -11,8 +11,15 @@ base {
 }
 
 def resolveLatestFabricMeta = { String metadataUrl, Closure<Boolean> filter ->
-    def xml = new XmlSlurper().parse(metadataUrl)
-    def versions = xml.versioning.versions.version.collect { it.text() }.findAll(filter)
+    def xmlText = new URI(metadataUrl).toURL().getText("UTF-8")
+    def matcher = java.util.regex.Pattern.compile("<version>([^<]+)</version>").matcher(xmlText)
+    def versions = []
+    while (matcher.find()) {
+        def v = matcher.group(1)
+        if (filter(v)) {
+            versions.add(v)
+        }
+    }
     if (versions.isEmpty()) {
         throw new GradleException("Tidak ditemukan versi yang cocok di: " + metadataUrl)
     }
@@ -64,6 +71,6 @@ java {
 
 jar {
     from("LICENSE") {
-        rename { "${it}_${base.archivesBaseName.get()}" }
+        rename { "${it}_${base.archivesName.get()}" }
     }
 }
