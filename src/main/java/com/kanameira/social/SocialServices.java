@@ -46,7 +46,7 @@ public class SocialServices {
                 HttpResponse<String> res = HTTP.send(req, HttpResponse.BodyHandlers.ofString());
                 String body = res.body();
 
-                Pattern imgPattern = Pattern.compile("https://i\.pinimg\.com/236x/[a-zA-Z0-9/_-]+\.jpg");
+                Pattern imgPattern = Pattern.compile("https://i\\.pinimg\\.com/236x/[a-zA-Z0-9/_-]+\\.jpg");
                 Matcher m = imgPattern.matcher(body);
                 int idx = 1;
                 while (m.find() && results.size() < 12) {
