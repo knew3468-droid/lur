@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "kanameira",
+  "version": "${version}",
+  "name": "Kana Meira",
+  "description": "Standalone lightweight in-game YouTube Music, YouTube, Pinterest, Discord & WhatsApp Hub for Minecraft 1.21.11 (Zalith Launcher optimized).",
+  "authors": [
+    "Kana Meira"
+  ],
+  "license": "MIT",
+  "icon": "assets/kanameira/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.kanameira.KanaMeiraClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
